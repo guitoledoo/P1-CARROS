@@ -1,0 +1,7 @@
+{
+  "name": "CarrosApp",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
