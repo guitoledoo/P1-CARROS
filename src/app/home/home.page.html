@@ -1,20 +1,65 @@
-<ion-header [translucent]="true">
-  <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+<ion-header>
+  <ion-toolbar class="toolbar-gradient">
+    <ion-title>Cadastro de Carros</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
-  </div>
+  <ion-card class="form-card">
+    <ion-card-header>
+      <ion-card-title>{{ editIndex !== null ? 'Editar Carro' : 'Novo Carro' }}</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="floating">Marca</ion-label>
+        <ion-input [(ngModel)]="novoCarro.marca"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">Modelo</ion-label>
+        <ion-input [(ngModel)]="novoCarro.modelo"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">Ano</ion-label>
+        <ion-input type="number" [(ngModel)]="novoCarro.ano"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">Cor</ion-label>
+        <ion-input [(ngModel)]="novoCarro.cor"></ion-input>
+      </ion-item>
+      <ion-item>
+        <ion-label position="floating">Valor</ion-label>
+        <ion-input [(ngModel)]="novoCarro.valor"></ion-input>
+      </ion-item>
+      <ion-button expand="full" (click)="salvar()">
+        {{ editIndex !== null ? 'Atualizar' : 'Adicionar' }}
+      </ion-button>
+    </ion-card-content>
+  </ion-card>
+
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6" *ngFor="let carro of carros; let i = index">
+        <ion-card class="carro-card" [@fadeIn]>
+          <ion-card-header>
+            <ion-card-title>{{ carro.marca }} {{ carro.modelo }}</ion-card-title>
+            <ion-card-subtitle>{{ carro.ano }} - {{ carro.cor }} - {{ carro.valor }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content class="card-buttons">
+
+
+            <ion-button fill="solid" color="primary" shape="round" size="small" (click)="editar(i)">
+              Atualizar
+            </ion-button>
+
+            
+            <ion-button fill="solid" color="danger" shape="round" size="small" (click)="deletar(i)">
+              Excluir
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
 </ion-content>
